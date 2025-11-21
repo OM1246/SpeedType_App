@@ -1,0 +1,346 @@
+:root {
+    --main-color: #00ff00;
+    --bg-color: #0d0d0d;
+    --error-color: #ff0000;
+    --dim-color: #005500;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--main-color);
+    font-family: 'VT323', monospace;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-shadow: 0 0 5px var(--main-color), 0 0 10px var(--main-color);
+    font-size: 1.5rem;
+}
+
+.scanline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(to bottom,
+            rgba(255, 255, 255, 0),
+            rgba(255, 255, 255, 0) 50%,
+            rgba(0, 0, 0, 0.2) 50%,
+            rgba(0, 0, 0, 0.2));
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 10;
+    animation: scanline 10s linear infinite;
+}
+
+.container {
+    width: 800px;
+    max-width: 90%;
+    border: 2px solid var(--main-color);
+    padding: 2rem;
+    position: relative;
+    box-shadow: 0 0 20px var(--dim-color), inset 0 0 20px var(--dim-color);
+    background-color: rgba(0, 20, 0, 0.8);
+}
+
+header {
+    margin-bottom: 2rem;
+    text-align: center;
+    border-bottom: 1px dashed var(--dim-color);
+    padding-bottom: 1rem;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+}
+
+.stats-bar {
+    display: flex;
+    justify-content: space-around;
+    font-size: 1.8rem;
+}
+
+.typing-area {
+    font-size: 2rem;
+    line-height: 1.5;
+    min-height: 200px;
+    margin-bottom: 2rem;
+    word-break: break-word;
+    white-space: pre-wrap;
+    position: relative;
+}
+
+.input-field {
+    position: absolute;
+    opacity: 0;
+    z-index: -1;
+}
+
+footer {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--dim-color);
+    animation: blink 1s step-end infinite;
+}
+
+/* Dynamic Classes */
+span.correct {
+    color: var(--main-color);
+}
+
+span.incorrect {
+    color: var(--bg-color);
+    background-color: var(--error-color);
+    text-shadow: none;
+}
+
+span.pending {
+    color: var(--dim-color);
+    text-shadow: none;
+}
+
+.cursor {
+    display: inline-block;
+    width: 1ch;
+    height: 1.2em;
+    background-color: var(--main-color);
+    animation: blink 1s step-end infinite;
+    vertical-align: text-bottom;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+@keyframes bloom {
+    0% {
+        text-shadow: 0 0 5px var(--main-color);
+        color: var(--main-color);
+    }
+
+    50% {
+        text-shadow: 0 0 20px var(--main-color), 0 0 40px #fff;
+        color: #fff;
+    }
+
+    100% {
+        text-shadow: 0 0 5px var(--main-color);
+        color: var(--main-color);
+    }
+}
+
+.shake {
+    animation: shake 0.2s ease-in-out;
+}
+
+.bloom {
+    animation: bloom 0.2s ease-out;
+}
+
+/* --- Themes --- */
+body.theme-amber {
+    --main-color: #ffb000;
+    --dim-color: #553a00;
+    --error-color: #ff3333;
+}
+
+body.theme-blue {
+    --main-color: #00ffff;
+    --dim-color: #005555;
+    --error-color: #ff0055;
+}
+
+/* --- Settings Panel --- */
+.settings-panel {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    border-bottom: 1px dashed var(--dim-color);
+    padding-bottom: 1rem;
+    gap: 1rem;
+}
+
+.setting-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+}
+
+select,
+button {
+    background: transparent;
+    color: var(--main-color);
+    border: 1px solid var(--dim-color);
+    font-family: 'VT323', monospace;
+    font-size: 1rem;
+    padding: 0.2rem 0.5rem;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+select:hover,
+button:hover {
+    background: var(--dim-color);
+    color: #fff;
+}
+
+select:focus,
+button:focus {
+    outline: none;
+    border-color: var(--main-color);
+}
+
+/* --- Virtual Keyboard --- */
+.virtual-keyboard {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.8;
+}
+
+.keyboard-row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.key {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--dim-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    border-radius: 4px;
+    transition: all 0.1s;
+}
+
+.key.wide {
+    width: 60px;
+}
+
+.key.space {
+    width: 200px;
+}
+
+.key.active {
+    background-color: var(--main-color);
+    color: var(--bg-color);
+    box-shadow: 0 0 10px var(--main-color);
+    transform: translateY(2px);
+}
+
+/* --- Modals --- */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: var(--bg-color);
+    border: 2px solid var(--main-color);
+    padding: 2rem;
+    width: 500px;
+    max-width: 90%;
+    text-align: center;
+    box-shadow: 0 0 30px var(--dim-color);
+}
+
+.modal h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--dim-color);
+    padding-bottom: 0.5rem;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+}
+
+.action-btn {
+    font-size: 1.2rem;
+    padding: 0.5rem 1.5rem;
+    border: 2px solid var(--main-color);
+}
+
+.action-btn.large {
+    font-size: 1.5rem;
+    padding: 0.8rem 2rem;
+}
+
+textarea {
+    width: 100%;
+    height: 150px;
+    background: #000;
+    color: var(--main-color);
+    border: 1px solid var(--dim-color);
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    resize: none;
+}
+
+/* --- Caret Styles --- */
+.cursor.underscore {
+    height: 2px;
+    margin-top: 1em;
+}
+
+.cursor.beam {
+    width: 2px;
+}
